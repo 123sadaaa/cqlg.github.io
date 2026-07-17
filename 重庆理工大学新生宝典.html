@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重庆理工大学新生宝典 2026</title>
+<style>
+  :root {
+    --primary: #c41230;
+    --primary-light: #e8455c;
+    --primary-dark: #9a0e24;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --text-light: #5a6c7d;
+    --border: #e2e6ea;
+    --sidebar-w: 260px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --radius: 10px;
+    --yellow-bg: #fff9e6;
+    --yellow-border: #ffc107;
+    --red-bg: #fff0f0;
+    --red-border: #e74c3c;
+    --blue-bg: #e8f4fd;
+    --blue-border: #3b82f6;
+    --green-bg: #eafaf1;
+    --green-border: #27ae60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    overflow-y: auto; z-index: 100;
+    padding: 24px 0 40px;
+    transition: transform 0.3s ease;
+  }
+  .sidebar-header {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 16px;
+  }
+  .sidebar-header h2 {
+    color: #fff; font-size: 18px; line-height: 1.4;
+  }
+  .sidebar-header .sub {
+    color: rgba(255,255,255,0.5); font-size: 12px; margin-top: 4px;
+  }
+  .sidebar-nav { list-style: none; padding: 0 12px; }
+  .sidebar-nav li a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 8px;
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 14px; transition: all 0.2s;
+  }
+  .sidebar-nav li a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .sidebar-nav .chapter a {
+    font-weight: 700; color: var(--primary-light); font-size: 15px;
+    margin-top: 8px;
+  }
+  .sidebar-nav .sub-section a { padding-left: 30px; font-size: 13px; }
+
+  /* Main */
+  .main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1000px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    border-radius: 16px; padding: 48px 40px; margin-bottom: 32px;
+    color: #fff; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; top: -50%; right: -10%;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.05); border-radius: 50%;
+  }
+  .hero h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; position: relative; z-index: 1; }
+  .hero p { font-size: 16px; opacity: 0.9; position: relative; z-index: 1; max-width: 600px; }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 4px 14px; border-radius: 20px; font-size: 13px;
+    margin-bottom: 16px; position: relative; z-index: 1;
+  }
+
+  /* Alert boxes */
+  .alert {
+    padding: 16px 20px; border-radius: var(--radius); margin-bottom: 20px;
+    border-left: 4px solid; position: relative;
+  }
+  .alert-title { font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+  .alert p { margin-bottom: 4px; font-size: 14px; }
+  .alert-yellow { background: var(--yellow-bg); border-color: var(--yellow-border); }
+  .alert-yellow .alert-title { color: #b8860b; }
+  .alert-red { background: var(--red-bg); border-color: var(--red-border); }
+  .alert-red .alert-title { color: var(--red-border); }
+  .alert-blue { background: var(--blue-bg); border-color: var(--blue-border); }
+  .alert-blue .alert-title { color: var(--blue-border); }
+  .alert-green { background: var(--green-bg); border-color: var(--green-border); }
+  .alert-green .alert-title { color: var(--green-border); }
+
+  /* Rewards list */
+  .rewards-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px; margin: 12px 0;
+  }
+  .reward-item {
+    background: #fff; border: 1px dashed var(--primary-light);
+    border-radius: 8px; padding: 10px 14px; font-size: 14px;
+    text-align: center; color: var(--primary); font-weight: 600;
+  }
+
+  /* Sections */
+  .chapter-block {
+    margin-bottom: 40px;
+    scroll-margin-top: 30px;
+  }
+  .chapter-title {
+    font-size: 28px; font-weight: 800; color: var(--primary-dark);
+    margin-bottom: 8px; padding-bottom: 12px;
+    border-bottom: 3px solid var(--primary);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .chapter-title .num {
+    background: var(--primary); color: #fff;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-block {
+    margin-bottom: 28px;
+    scroll-margin-top: 30px;
+  }
+  .section-title {
+    font-size: 22px; font-weight: 700; color: var(--text);
+    margin-bottom: 12px; padding-left: 14px;
+    border-left: 4px solid var(--primary);
+  }
+  .sub-section-title {
+    font-size: 18px; font-weight: 700; color: var(--text);
+    margin-bottom: 8px; margin-top: 16px;
+  }
+
+  /* Paragraphs */
+  .content p, .content .text-item {
+    font-size: 15px; margin-bottom: 10px;
+  }
+
+  /* Lists */
+  .content ul, .content ol {
+    padding-left: 24px; margin-bottom: 14px;
+  }
+  .content li { font-size: 15px; margin-bottom: 6px; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%; border-collapse: collapse;
+    background: var(--card-bg); font-size: 14px;
+  }
+  thead { background: var(--primary-dark); }
+  thead th {
+    color: #fff; padding: 12px 16px; text-align: left;
+    font-weight: 600; white-space: nowrap;
+  }
+  tbody td {
+    padding: 10px 16px; border-bottom: 1px solid var(--border);
+  }
+  tbody tr:hover { background: #f0f4f8; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* Quote block */
+  .quote-block {
+    background: var(--blue-bg); border-left: 4px solid var(--blue-border);
+    padding: 14px 18px; border-radius: 0 8px 8px 0;
+    margin: 16px 0; font-size: 14px; font-weight: 500;
+  }
+
+  /* Divider */
+  .divider {
+    border: none; border-top: 2px dashed var(--primary-light);
+    margin: 32px 0; opacity: 0.4;
+  }
+
+  /* Tip */
+  .tip {
+    background: var(--green-bg); border: 1px solid var(--green-border);
+    border-radius: var(--radius); padding: 14px 18px;
+    margin: 14px 0; font-size: 14px;
+  }
+  .tip strong { color: var(--green-border); }
+
+  /* Danger list */
+  .danger-list li {
+    padding: 6px 0; border-bottom: 1px solid #ffe0e0;
+  }
+
+  /* Footer */
+  .footer {
+    background: linear-gradient(135deg, var(--yellow-bg), #fff5e6);
+    border-radius: var(--radius); padding: 24px 28px;
+    margin-top: 40px; text-align: center;
+  }
+  .footer h3 { color: var(--primary); font-size: 20px; margin-bottom: 8px; }
+  .footer .note { font-size: 13px; color: var(--text-light); margin-top: 10px; }
+
+  /* Top jump */
+  .top-jump {
+    position: fixed; bottom: 30px; right: 30px;
+    width: 44px; height: 44px; background: var(--primary);
+    color: #fff; border: none; border-radius: 50%;
+    font-size: 20px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(196,18,48,0.3);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s; opacity: 0; pointer-events: none;
+    z-index: 200;
+  }
+  .top-jump.visible { opacity: 1; pointer-events: auto; }
+  .top-jump:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(196,18,48,0.4); }
+
+  /* Mobile toggle */
+  .menu-toggle {
+    display: none; position: fixed; top: 16px; left: 16px; z-index: 200;
+    background: var(--primary); color: #fff; border: none;
+    width: 40px; height: 40px; border-radius: 8px; font-size: 20px;
+    cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .sidebar-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 99;
+  }
+
+  /* Process timeline */
+  .timeline { margin: 16px 0; }
+  .timeline-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .timeline-date {
+    background: var(--primary); color: #fff;
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 13px; font-weight: 700; white-space: nowrap;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .timeline-content { font-size: 14px; }
+
+  /* Two column card */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+  .info-card {
+    background: var(--card-bg); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow);
+  }
+  .info-card h4 { color: var(--primary); margin-bottom: 8px; font-size: 16px; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-overlay.open { display: block; }
+    .main { margin-left: 0; padding: 20px 16px; }
+    .menu-toggle { display: flex; }
+    .hero { padding: 32px 20px; }
+    .hero h1 { font-size: 26px; }
+    .chapter-title { font-size: 22px; }
+    .two-col { grid-template-columns: 1fr; }
+    .rewards-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 500px) {
+    .rewards-grid { grid-template-columns: 1fr; }
+    .main { padding: 14px 10px; }
+    table { font-size: 13px; }
+    thead th, tbody td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Menu toggle -->
+<button class="menu-toggle" onclick="toggleSidebar()" aria-label="菜单">☰</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>🎓 重理工新生宝典</h2>
+    <div class="sub">2026 入学指南</div>
+  </div>
+  <ul class="sidebar-nav">
+    <li><a href="#hero">🏠 首页</a></li>
+    <li><a href="#process">📋 新生报到流程</a></li>
+    <li class="chapter"><a href="#ch1">🔰 第一章 · 入门</a></li>
+    <li class="sub-section"><a href="#s1-1">1.1 学校简介</a></li>
+    <li class="sub-section"><a href="#s1-2">1.2 校区分布与学院安排</a></li>
+    <li class="sub-section"><a href="#s1-3">1.3 新生反诈提醒</a></li>
+    <li class="sub-section"><a href="#s1-4">1.4 团员/党员档案迁移</a></li>
+    <li class="sub-section"><a href="#s1-5">1.5 开学准备物品</a></li>
+    <li class="sub-section"><a href="#s1-6">1.6 学杂费缴费</a></li>
+    <li class="sub-section"><a href="#s1-7">1.7 如何来校</a></li>
+    <li class="sub-section"><a href="#s1-8">1.8 军训注意事项</a></li>
+    <li class="chapter"><a href="#ch2">🏠 第二章 · 生活指南</a></li>
+    <li class="sub-section"><a href="#s2-1">2.1 校历与作息时间</a></li>
+    <li class="sub-section"><a href="#s2-2">2.2 校园地图</a></li>
+    <li class="sub-section"><a href="#s2-3">2.3 快递指南</a></li>
+    <li class="sub-section"><a href="#s2-4">2.4 宿舍介绍</a></li>
+    <li class="sub-section"><a href="#s2-5">2.5 图书馆</a></li>
+    <li class="sub-section"><a href="#s2-6">2.6 学校食堂</a></li>
+    <li class="sub-section"><a href="#s2-7">2.7 周边设施</a></li>
+    <li class="sub-section"><a href="#s2-8">2.8 常用电话</a></li>
+    <li class="chapter"><a href="#ch3">📚 第三章 · 学习干货</a></li>
+    <li class="sub-section"><a href="#s3-1">3.1 成绩与绩点</a></li>
+    <li class="sub-section"><a href="#s3-2">3.2 英语四六级</a></li>
+    <li class="sub-section"><a href="#s3-3">3.3 转专业</a></li>
+    <li class="sub-section"><a href="#s3-4">3.4 奖学金</a></li>
+    <li class="sub-section"><a href="#s3-5">3.5 违纪处分须知</a></li>
+    <li><a href="#conclusion">✨ 结语</a></li>
+  </ul>
+</aside>
+
+<!-- Main Content -->
+<main class="main">
+
+  <!-- Hero -->
+  <div id="hero" class="hero">
+    <div class="badge">📖 2026版 · 持续更新中</div>
+    <h1>🏫 重庆理工大学新生宝典</h1>
+    <p>入门大学生活，看这一篇就够了！由<strong>重理老油条</strong>精心整理制作。</p>
+  </div>
+
+  <!-- Welcome Callout -->
+  <div class="alert alert-yellow">
+    <div class="alert-title">🎁 开学福利（转发后添加学长微信领取）</div>
+    <p>欢迎转发新生宝典给各位新生同学，转发后添加学长微信，开学可找学长领取开学福利！（活动真实有效）</p>
+    <div class="rewards-grid">
+      <div class="reward-item">🧦 军训鞋垫 ×1</div>
+      <div class="reward-item">🔒 小铜锁 ×1</div>
+      <div class="reward-item">🪝 强力胶挂钩 ×6</div>
+      <div class="reward-item">🔋 7号电池一对 ×1</div>
+      <div class="reward-item">🪣 晾衣杆 ×1</div>
+    </div>
+    <p style="text-align:center;font-weight:700;color:var(--primary);margin-top:4px;">（以上开学福利任选一个）</p>
+    <p style="text-align:center;font-size:14px;margin-top:4px;">同学们的支持就是我们最大的动力！！！</p>
+    <p style="text-align:center;font-size:13px;color:var(--primary);">📌 本攻略持续更新ing...</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Registration Process -->
+  <div id="process" class="chapter-block">
+    <div class="chapter-title">📋 新生报到流程</div>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:16px;">官方流程请看导员在企业微信发的，这里讲的是导员不会讲的东西</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">7.21</div>
+        <div class="timeline-content"><strong>本科批出录取结果</strong></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">8月初</div>
+        <div class="timeline-content">
+          <strong>收到录取通知书</strong>
+          <p style="margin-top:6px;font-size:13px;">包含录取通知书、入学须知、报到流程。不要等到开学前再看入学须知，一定要在拿到录取通知书以后就完整阅读。可能需要体检，会要求下载"<strong>知行理工</strong>"这个app（学校的办事、查成绩、看地图、公告等的app）。</p>
+          <p style="font-size:13px;color:var(--primary);">⚠️ 再次检查档案袋是否完好，提醒身边人不要拆开！（若不幸被打开，开学时要写承诺书）</p>
+          <p style="font-size:13px;">如有学费方面经济困难的可以申请助学贷款，利息是国家补贴的。办理一张自己的银行卡，绑定到知行理工上，用于奖助学金的发放。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">8月中巡</div>
+        <div class="timeline-content">
+          <strong>校园网驾校推销热潮！</strong>
+          <p style="font-size:13px;color:var(--primary);">⚠️ 不过部分是骗局！前几月低月租后面月租上涨，想要注销需要缴纳高额违约金！</p>
+          <p style="font-size:13px;">如果无法分清是否骗局，学长可以推学校官方的营业厅办理校园网！</p>
+          <p style="margin-top:8px;font-size:13px;"><strong>导师拉企业微信学院群聊：</strong>可能会发布教改班选拔，教改班里的教学计划都是单独定制的，能考进对未来就业一定是有帮助的。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">9月临近开学</div>
+        <div class="timeline-content">
+          <p style="font-size:13px;">根据必备物品清单准备好需要的文件资料，<strong>一定为军训做好准备</strong>，这是开学的第一part。手机提前清理内存，进入大学至少需要下载10余个软件。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">9月开学后</div>
+        <div class="timeline-content">
+          <p style="font-size:13px;">💡 <strong>快速破冰小技巧：</strong>开学前找到宿舍名单，找到室友，在企业微信搜索室友姓名，提前拉宿舍群！</p>
+          <p style="font-size:13px;">9月的重庆气温非常高。大学开学后务必找到整个大学的大方向规划，以及做好本学期的小规划！大学如果浑浑噩噩地过完会非常后悔的！</p>
+          <p style="font-size:13px;color:var(--text-light);">💡 有些企业微信内发的链接在企业微信内打开会打不开，需要复制到浏览器打开。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Chapter 1 -->
+  <div id="ch1" class="chapter-block">
+    <div class="chapter-title"><span class="num">1</span> 第一章 【入门】重理工新生必看</div>
+
+    <!-- 1.1 -->
+    <div id="s1-1" class="section-block">
+      <div class="section-title">1.1 学校简介</div>
+      <p>重庆理工大学（Chongqing University of Technology），简称"重理工""CQUT"，坐落于美丽的山城重庆。学校前身是1940年创办的兵工署第11技工学校，是西南地区唯一具有兵工背景的普通本科高校，享有"<strong>兵工七子</strong>"之美誉。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>项目</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td>学校全称</td><td>重庆理工大学</td></tr>
+            <tr><td>办学性质</td><td>公办全日制普通本科院校</td></tr>
+            <tr><td>主管部门</td><td>重庆市教育委员会</td></tr>
+            <tr><td>创办时间</td><td>1940年</td></tr>
+            <tr><td>学校代码</td><td>4150011660</td></tr>
+            <tr><td>软科排名</td><td>第243名</td></tr>
+            <tr><td>校友会排名</td><td>第204名</td></tr>
+            <tr><td>官方网站</td><td>www.cqut.edu.cn</td></tr>
+            <tr><td>招生网站</td><td>zs.cqut.edu.cn</td></tr>
+            <tr><td>招生热线</td><td>023-68822995</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 1.2 -->
+    <div id="s1-2" class="section-block">
+      <div class="section-title">1.2 校区分布与学院安排</div>
+      <p>学校现有<strong>两个校区</strong>，新生入学前务必了解自己所在学院对应的校区：</p>
+      <div class="two-col">
+        <div class="info-card">
+          <h4>📍 花溪校区（主校区）</h4>
+          <p style="font-size:14px;">重庆市巴南区红光大道69号<br>邮编：400054</p>
+        </div>
+        <div class="info-card">
+          <h4>📍 两江校区</h4>
+          <p style="font-size:14px;">重庆市渝北区龙兴镇普福大道459号<br>邮编：401135</p>
+        </div>
+      </div>
+      <p style="margin-top:16px;"><strong>2025级各学院就读校区安排：</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>四年均在两江校区就读</th><th>四年均在花溪校区就读</th></tr></thead>
+          <tbody>
+            <tr><td>计算机科学与工程学院</td><td>机械工程学院</td></tr>
+            <tr><td>重庆知识产权学院</td><td>数学科学学院（理学院）</td></tr>
+            <tr><td>语言与传播学院（外国语学院）</td><td>管理学院</td></tr>
+            <tr><td>两江国际学院</td><td>会计学院</td></tr>
+            <tr><td>两江人工智能学院</td><td></td></tr>
+            <tr><td>物理与新能源学院</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="quote-block">
+        <strong>其余学院</strong>学生一年级在两江校区就读，二年级起转至花溪校区。包括：车辆工程学院、材料科学与工程学院、电气与电子工程学院、药学与生物工程学院、化学化工学院、经济金融学院等。
+      </div>
+      <p>学校设有<strong>17个二级学院（部），开设80个本科专业</strong>，涵盖工、管、理、经、文、法、医、艺等学科门类。国家级特色专业包括：材料成型及控制工程、车辆工程、计算机科学与技术、会计学。</p>
+    </div>
+
+    <!-- 1.3 -->
+    <div id="s1-3" class="section-block">
+      <div class="section-title">1.3 新生反诈提醒</div>
+      <div class="alert alert-red">
+        <div class="alert-title">⚠️ 凡是遇到卖课的学长学姐，一律是骗子！</div>
+        <p>包括但不限于四六级、绘画、PS、PR等课程，直接拉黑删除。</p>
+      </div>
+      <p><strong>常见诈骗类型：</strong></p>
+      <ol style="padding-left:20px;">
+        <li><strong style="color:var(--red-border);">假冒获奖类！！！（高发）</strong> — 发送不明链接，链接里有假冒的奖助学金名单，需要你登录QQ号以查看完整版内容，实则是骗子做的高仿QQ登录界面，填了账号密码就会被盗！！！</li>
+        <li><strong>学长学姐卖课类</strong> — 社会人士将低价兴趣培训课程卖给新生，或以包过、题库为诱饵诱导购买所谓的期末题库、必过课程。</li>
+        <li><strong>刷单返利类</strong> — 骗子通过发布虚假网络兼职，以刷单返利为名实施诈骗。</li>
+        <li><strong>紧急通知群</strong> — 群名没有标明学校，但信息各种"官方""紧急"，以此骗取新生信任。</li>
+        <li><strong>钻石投票类</strong> — 各种有偿投票，充值可获得票数，奖品丰厚，但后续平台给虚假账号刷票。</li>
+        <li><strong>假冒获奖类</strong> — 发送不明链接，实则是骗子做的高仿QQ登录界面。</li>
+      </ol>
+      <div class="quote-block">
+        <strong>防骗核心原则：</strong>不轻信、不转账、不点击陌生链接。遇到可疑情况第一时间联系辅导员或拨打110。
+      </div>
+    </div>
+
+    <!-- 1.4 -->
+    <div id="s1-4" class="section-block">
+      <div class="section-title">1.4 团员/党员档案迁移</div>
+      <div class="sub-section-title">团员档案迁移</div>
+      <ul>
+        <li>团员需在原学校办理团组织关系转出手续</li>
+        <li>入学后凭团员证、入团志愿书等材料到学院团委办理转入</li>
+        <li>关注"<strong>智慧团建</strong>"系统，在线上完成团组织关系转接</li>
+      </ul>
+      <div class="sub-section-title">党员档案迁移</div>
+      <ul>
+        <li>党员（含预备党员）需办理党组织关系转接</li>
+        <li>省内党员通过全国党员管理信息系统转接</li>
+        <li>省外党员需开具纸质组织关系介绍信</li>
+        <li>入学后及时交给所在学院党组织</li>
+      </ul>
+    </div>
+
+    <!-- 1.5 -->
+    <div id="s1-5" class="section-block">
+      <div class="section-title">1.5 开学要准备什么物品</div>
+      <div class="sub-section-title">📄 证件类（重要！）</div>
+      <ul>
+        <li>录取通知书原件</li>
+        <li>身份证及正反面复印件（建议3-5份）</li>
+        <li>户口本复印件（户主页和本人页）</li>
+        <li>1寸近期免冠照片（建议8张以上，背面写上姓名专业）</li>
+        <li>团员证/党员证及组织关系转接材料</li>
+        <li>档案材料（部分省份由考生自带，<strong style="color:var(--red-border);">切勿自行拆封！</strong>）</li>
+        <li>银行卡（学校随录取通知书寄送的银行卡）</li>
+        <li>生源地助学贷款受理证明（办理了助学贷款的同学）</li>
+      </ul>
+      <div class="sub-section-title">🧳 行李类</div>
+      <p><strong>生活用品：</strong></p>
+      <ul>
+        <li>床上用品（被子、枕头、床单被套，宿舍床铺尺寸约 <strong>0.9m×2.0m</strong>）</li>
+        <li>换洗衣物（重庆夏季炎热多雨，冬季湿冷，注意准备四季衣物）</li>
+        <li>拖鞋、运动鞋</li>
+        <li>洗漱用品（牙刷、牙膏、毛巾、洗发水、沐浴露等）</li>
+        <li>水杯、雨伞（<strong style="color:var(--primary);">重庆多雨，必备！</strong>）</li>
+      </ul>
+      <p><strong>学习用品：</strong></p>
+      <ul>
+        <li>笔记本、笔等文具</li>
+        <li>笔记本电脑（建议携带，方便学习和选课）</li>
+        <li>充电宝、排插</li>
+      </ul>
+      <div class="tip">
+        <strong>💡 Tip：</strong>很多生活用品可以到校后在学校超市或周边购买，不用全部从家里带来，减轻行李负担。学校周边有完善的商业配套。
+      </div>
+    </div>
+
+    <!-- 1.6 -->
+    <div id="s1-6" class="section-block">
+      <div class="section-title">1.6 学杂费缴费</div>
+      <div class="sub-section-title">学费标准</div>
+      <p>学校按照重庆市价格主管部门核定的标准收取学费：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>专业类别</th><th>学费标准（元/年）</th></tr></thead>
+          <tbody>
+            <tr><td>理工类专业</td><td>4600-6200</td></tr>
+            <tr><td>文史类专业</td><td>5000-5600</td></tr>
+            <tr><td>艺术类专业（工业设计）</td><td>10000</td></tr>
+            <tr><td>中外合作办学专业</td><td>另行公布</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--text-light);">学费由专业学费和学分学费构成，学分学费为80元/学分。学费采取学年预收制，学年末结算。</p>
+
+      <div class="sub-section-title">住宿费</div>
+      <p><strong>统一标准：1200元/人·学年</strong></p>
+
+      <div class="sub-section-title">缴费方式</div>
+      <ul>
+        <li><strong>网上缴费</strong> — 通过学校财务系统或微信/支付宝在线缴费</li>
+        <li>现场缴费 — 报到当天在指定地点缴费（不建议，排队时间长）</li>
+      </ul>
+
+      <div class="sub-section-title">助学贷款</div>
+      <p>家庭经济困难的学生可申请助学贷款：</p>
+      <ul>
+        <li><strong>生源地信用助学贷款</strong> — 在户籍所在地教育局学生资助管理中心办理</li>
+        <li><strong>校园地国家助学贷款</strong> — 入学后在学校申请办理</li>
+      </ul>
+    </div>
+
+    <!-- 1.7 -->
+    <div id="s1-7" class="section-block">
+      <div class="section-title">1.7 如何来校（交通指南）</div>
+      <div class="alert alert-blue">
+        <div class="alert-title">🚌 迎新接待</div>
+        <p>开学报到期间，学校在<strong>花溪校区大校门、重庆北站、重庆西站、沙坪坝站</strong>设立迎新接待站。其他时间不安排接站。</p>
+      </div>
+
+      <div class="sub-section-title">前往花溪校区</div>
+      <p style="font-size:14px;">地址：重庆市巴南区红光大道69号</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>出发地</th><th>交通方式</th><th>用时</th><th>费用</th></tr></thead>
+          <tbody>
+            <tr><td>重庆西站</td><td>网约车</td><td>20分钟</td><td>约34元</td></tr>
+            <tr><td>重庆西站</td><td>公交441路→233路</td><td>约1小时25分钟</td><td>约5元</td></tr>
+            <tr><td>重庆北站南广场</td><td>轻轨3号线→313路公交</td><td>约1小时9分钟</td><td>约7元</td></tr>
+            <tr><td>重庆北站北广场</td><td>轻轨3号线→313路公交</td><td>约1小时22分钟</td><td>约7元</td></tr>
+            <tr><td>江北机场T2</td><td>轨道3号线→313路</td><td>约1小时46分钟</td><td>约9元</td></tr>
+            <tr><td>江北机场T3</td><td>轻轨10号线→3号线→313路</td><td>约1小时42分钟</td><td>约9元</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;">校门口公交站"理工大学站"途经线路：233路、311路、313路、330路、332路、822路、841路</p>
+
+      <div class="sub-section-title">前往两江校区</div>
+      <p style="font-size:14px;">地址：重庆市渝北区龙兴镇普福大道459号</p>
+      <p><strong>公共交通：</strong></p>
+      <ul>
+        <li>重庆北站北广场 → 轨道交通4号线 → 高石塔站（2A口）→ 9605路公交 → 两江校区</li>
+        <li>江北国际机场 → 轨道交通10号线换乘4号线 → 高石塔站（2A口）→ 9605路公交 → 两江校区</li>
+      </ul>
+      <p><strong>自驾导航：</strong>定位"重庆理工大学两江校区北门"（学校）/"重庆理工大学两江公寓"（寝室），北门西门可进大件行李。</p>
+      <p style="font-size:13px;">两江校区自驾路线：内环城区快速路→南江大道→郭家沱长江大桥→铜锣大道→普福大道→到达两江校区</p>
+    </div>
+
+    <!-- 1.8 -->
+    <div id="s1-8" class="section-block">
+      <div class="section-title">1.8 军训注意事项</div>
+      <div class="sub-section-title">军训时间</div>
+      <p>本科新生军训一般安排在<strong>9月中旬至下旬</strong>（参考2025年：9月12日-26日），具体以学校通知为准。</p>
+
+      <div class="sub-section-title">军训装备</div>
+      <p>学校统一配发军训服装，包括帽子、短袖、长袖外套、短裤、迷彩长裤、挎包、皮带、军训鞋（报到时购买）。</p>
+
+      <div class="sub-section-title">军训物资建议</div>
+      <div class="rewards-grid">
+        <div class="reward-item" style="border-style:solid;">🧴 防晒霜 SPF50+</div>
+        <div class="reward-item" style="border-style:solid;">🥤 大容量水杯</div>
+        <div class="reward-item" style="border-style:solid;">🧻 湿巾/纸巾</div>
+        <div class="reward-item" style="border-style:solid;">💊 藿香正气水</div>
+        <div class="reward-item" style="border-style:solid;">🦟 花露水/驱蚊液</div>
+        <div class="reward-item" style="border-style:solid;">🩹 创可贴</div>
+        <div class="reward-item" style="border-style:solid;">👟 鞋垫！（鞋子非常硬）</div>
+      </div>
+
+      <div class="sub-section-title">其他小Tips</div>
+      <ul>
+        <li>早餐一定要吃，低血糖很容易晕倒</li>
+        <li>军训期间作息规律，不要熬夜</li>
+        <li>如有身体不适及时向教官和辅导员报告，不要硬撑</li>
+        <li>军训是认识同学的好机会，积极参与集体活动</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Chapter 2 -->
+  <div id="ch2" class="chapter-block">
+    <div class="chapter-title"><span class="num">2</span> 第二章 【开端】重理工生活指南</div>
+
+    <!-- 2.1 -->
+    <div id="s2-1" class="section-block">
+      <div class="section-title">2.1 校历与作息时间</div>
+      <div class="sub-section-title">花溪校区上课时间</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>节次</th><th>时间</th><th>节次</th><th>时间</th></tr></thead>
+          <tbody>
+            <tr><td>第1小节</td><td>8:20-9:05</td><td>第2小节</td><td>9:15-10:00</td></tr>
+            <tr><td>第3小节</td><td>10:20-11:05</td><td>第4小节</td><td>11:15-12:00</td></tr>
+            <tr><td>第5小节</td><td>14:00-14:45</td><td>第6小节</td><td>14:55-15:40</td></tr>
+            <tr><td>第7小节</td><td>16:00-16:45</td><td>第8小节</td><td>16:55-17:40</td></tr>
+            <tr><td>第9小节</td><td>19:00-19:45</td><td>第10小节</td><td>19:50-20:35</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-section-title">两江校区上课时间</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>节次</th><th>时间</th><th>节次</th><th>时间</th></tr></thead>
+          <tbody>
+            <tr><td>第1小节</td><td>8:30-9:15</td><td>第2小节</td><td>9:25-10:10</td></tr>
+            <tr><td>第3小节</td><td>10:30-11:15</td><td>第4小节</td><td>11:25-12:10</td></tr>
+            <tr><td>第5小节</td><td>14:20-15:05</td><td>第6小节</td><td>15:15-16:00</td></tr>
+            <tr><td>第7小节</td><td>16:20-17:05</td><td>第8小节</td><td>17:15-18:00</td></tr>
+            <tr><td>第9小节</td><td>19:00-19:45</td><td>第10小节</td><td>19:50-20:35</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-section-title">2025-2026学年重要时间节点</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>事项</th><th>时间</th></tr></thead>
+          <tbody>
+            <tr><td>老生返校日</td><td>8月31日</td></tr>
+            <tr><td>本科新生报到</td><td>9月8日-9日</td></tr>
+            <tr><td>新生军训</td><td>9月12日-26日（参考）</td></tr>
+            <tr><td>寒假</td><td>次年1月中旬至2月下旬</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2.2 -->
+    <div id="s2-2" class="section-block">
+      <div class="section-title">2.2 校园地图</div>
+      <p><strong>花溪校区</strong>位于巴南区红光大道，校园面积较大，主要建筑包括各学院教学楼、中山图书馆、学生公寓（分园区管理）、食堂等。校园环境优美，有山有水。</p>
+      <p><strong>两江校区</strong>位于渝北区龙兴镇，校区相对较新，主要建筑包括弘远楼、百味坊食堂、丸美图书馆、学生公寓等。</p>
+      <div class="tip"><strong>💡 建议：</strong>新生报到后第一时间熟悉校园布局，了解教学楼、食堂、图书馆、宿舍的位置。</div>
+    </div>
+
+    <!-- 2.3 -->
+    <div id="s2-3" class="section-block">
+      <div class="section-title">2.3 快递怎么寄、取</div>
+      <div class="two-col">
+        <div class="info-card">
+          <h4>📦 花溪校区收件地址</h4>
+          <p style="font-size:13px;">重庆市巴南区红光大道69号重庆理工大学花溪校区XX园区XX栋XX室</p>
+        </div>
+        <div class="info-card">
+          <h4>📦 两江校区收件地址</h4>
+          <p style="font-size:13px;">重庆市渝北区龙兴镇普福大道459号重庆理工大学两江校区XX栋XX室</p>
+        </div>
+      </div>
+      <div class="tip"><strong>💡 提醒：</strong>开学季快递量大，建议提前寄出行李。</div>
+    </div>
+
+    <!-- 2.4 -->
+    <div id="s2-4" class="section-block">
+      <div class="section-title">2.4 宿舍介绍</div>
+      <div class="sub-section-title">宿舍基本情况</div>
+      <ul>
+        <li>管理模式：公寓化管理，由学生社区教育管理中心统一管理</li>
+        <li>住宿费：<strong>1200元/人·学年</strong></li>
+        <li>基本设施：空调、独立卫生间、阳台、校园网、热水供应</li>
+        <li>公共设施：一楼配有洗衣机、烘干机，每层楼提供饮用热开水</li>
+        <li>门禁管理：刷校园卡进出公寓</li>
+      </ul>
+
+      <div class="sub-section-title">寝室门禁时间</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>日期</th><th>大门开启时间</th></tr></thead>
+          <tbody>
+            <tr><td>工作日</td><td>6:30-23:00</td></tr>
+            <tr><td>双休日/节假日</td><td>6:30-24:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-section-title">供电时间</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>校区</th><th>供电安排</th></tr></thead>
+          <tbody>
+            <tr><td>花溪校区</td><td>工作日 6:30-23:30</td></tr>
+            <tr><td>两江校区</td><td>不断电不限电</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-section-title">热水供应时间</div>
+      <p><strong>花溪：</strong></p>
+      <ul>
+        <li>五、六园区：早上6:00-9:00，中午12:00-14:00，晚上18:00-24:00</li>
+        <li>其他园区：早上6:00-10:00，中午12:00-14:00，晚上16:30-00:30</li>
+      </ul>
+      <p><strong>两江：</strong>全天供应</p>
+
+      <div class="alert alert-red">
+        <div class="alert-title">⚠️ 宿舍安全卫生自查要求（重要！）</div>
+        <p><strong>一、设施设备检查</strong></p>
+        <ul>
+          <li>检查床、床梯、书桌、衣柜等固定家具是否损坏</li>
+          <li>检查风扇、空调、阳台栏杆是否松动</li>
+          <li>检查公共区域设施（楼梯扶手、天花板、墙面瓷砖、玻璃等）</li>
+          <li>确保消防通道畅通，公寓走廊不允许堆放杂物</li>
+          <li>检查消防设施（灭火器、消防栓、应急指示灯等）是否完好</li>
+        </ul>
+        <p><strong>二、违规行为排查</strong></p>
+        <p>禁止使用的电器：</p>
+        <ul class="danger-list">
+          <li><strong>电热器具：</strong>冰柜、冰箱、煮蛋器、电磁炉、电饭锅、电饭煲、电夹板、热得快、电热毯、电煮锅、烘干机、烤火器、豆浆机、榨汁机、洗衣机等</li>
+          <li><strong>明火器具：</strong>煤油炉、酒精炉、液化气炉、蜡烛等</li>
+          <li><strong>未申报电器：</strong>未经学生社区审核同意擅自使用的其他电器</li>
+        </ul>
+        <p style="font-size:13px;">因特殊需求使用电器（如熬药罐等），须实行申报制度，经学生社区审核批准后方可使用。</p>
+        <p>其他禁止行为：私拉乱接电线、遮挡烟雾传感报警器、违规饲养动物（含宠物）、存放管制刀具、使用明火、储存易燃易爆强腐蚀性物品、电动自行车（含电池）进入宿舍充电、酗酒赌博等。</p>
+        <p><strong>三、允许使用的电器：</strong>每间寝室除学校配备的电器设施外，可使用有质量认证的：饮水机、电吹风、电脑、台灯、手机充电器。</p>
+        <p style="color:var(--red-border);font-weight:700;margin-top:8px;">违规使用电器一经发现，一律代为保管。使用违规电器引起严重后果者，将给予留校察看及以上处分。</p>
+      </div>
+    </div>
+
+    <!-- 2.5 -->
+    <div id="s2-5" class="section-block">
+      <div class="section-title">2.5 图书馆</div>
+      <p>学校图书馆由花溪校区中山图书馆和两江校区丸美图书馆组成，<strong>馆舍总面积约4.3万平方米</strong>。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>项目</th><th>数据</th></tr></thead>
+          <tbody>
+            <tr><td>阅览座位</td><td>3587个</td></tr>
+            <tr><td>实体文献馆藏</td><td>269.87万册</td></tr>
+            <tr><td>电子图书</td><td>208.4万册</td></tr>
+            <tr><td>学位论文</td><td>1150万册</td></tr>
+            <tr><td>年订报刊</td><td>400余种</td></tr>
+            <tr><td>数据库</td><td>40余个（含Web of Science、CNKI、维普等）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>特色空间：</strong>音乐鉴赏空间、制图空间、益智休闲沙龙、个人学习室、小组学习室、多功能室等。</p>
+      <p><strong>联系方式：</strong>023-62563421（花溪校区）</p>
+      <p style="font-size:13px;">图书馆数字资源可在校外通过学校"办事大厅"→"应用中心"→"图书馆数字资源校外访问系统"访问。</p>
+    </div>
+
+    <!-- 2.6 -->
+    <div id="s2-6" class="section-block">
+      <div class="section-title">2.6 学校食堂</div>
+      <div class="sub-section-title">花溪校区食堂</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>食堂名称</th><th>楼层</th><th>经营品种</th></tr></thead>
+          <tbody>
+            <tr><td>一食堂（稻香坊）</td><td>一楼</td><td>早餐、基础套餐</td></tr>
+            <tr><td>一食堂（稻香坊）</td><td>二楼</td><td>早餐、风味小吃、大众餐、特色套餐、面食、米线</td></tr>
+            <tr><td>二食堂（麦馨坊）</td><td>一楼</td><td>大众餐、面食、小吃</td></tr>
+            <tr><td>二食堂（麦馨坊）</td><td>二楼</td><td>联合经营食堂（德保第三生活空间）特色餐点</td></tr>
+            <tr><td>二食堂</td><td>二楼</td><td>西域美食餐厅（大西北特色美食）</td></tr>
+            <tr><td>三食堂（五谷坊）</td><td>一楼</td><td>联合经营食堂（快乐食间）特色餐点</td></tr>
+            <tr><td>三食堂（五谷坊）</td><td>二楼</td><td>教职员工餐和学生餐</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sub-section-title">两江校区食堂</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>食堂名称</th><th>楼层</th><th>经营品种</th></tr></thead>
+          <tbody>
+            <tr><td>百味坊</td><td>二楼</td><td>联合经营食堂（百味坊美食城）特色餐点、西域特色美食</td></tr>
+            <tr><td>百味坊</td><td>四楼</td><td>教工餐厅</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sub-section-title">供餐时间</div>
+      <ul>
+        <li><strong>早餐：</strong>花溪7:00-8:40（一楼）、7:00-11:00（二楼）；两江7:00-11:00</li>
+        <li><strong>午餐：</strong>约11:00-13:00</li>
+        <li><strong>晚餐：</strong>约17:00-19:00</li>
+      </ul>
+      <div class="tip">
+        <strong>🍜 美食Tip：</strong>学校食堂所用原辅材料均由学校公开招标确定供应商，定点采购，源头可追溯。校外均有小吃街，花溪的小吃街出一号门过天桥即可到达，两江新区26年初新增"格物集"小市场，小吃种类激增！
+      </div>
+    </div>
+
+    <!-- 2.7 -->
+    <div id="s2-7" class="section-block">
+      <div class="section-title">2.7 周边设施</div>
+      <div class="two-col">
+        <div class="info-card">
+          <h4>🏙️ 花溪校区周边</h4>
+          <ul style="font-size:13px;">
+            <li>校门口公交站可直达主城各区（313路等）</li>
+            <li>距离理工大学地铁站约875米</li>
+            <li>周边3公里内有大量餐饮场所、购物中心和酒店</li>
+            <li>附近有华熙LIVE·鱼洞等商业综合体</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>🏙️ 两江校区周边</h4>
+          <ul style="font-size:13px;">
+            <li>位于两江新区龙兴镇，周边配套正在完善</li>
+            <li>可乘坐轨道交通4号线往返主城</li>
+            <li>龙兴镇有基本商业配套，满足日常需求</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.8 -->
+    <div id="s2-8" class="section-block">
+      <div class="section-title">2.8 常用电话</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>部门</th><th>电话</th></tr></thead>
+          <tbody>
+            <tr><td>招生办公室</td><td>023-68822995</td></tr>
+            <tr><td>信息中心（花溪）</td><td>023-62563262</td></tr>
+            <tr><td>信息中心（两江）</td><td>023-62565005</td></tr>
+            <tr><td>图书馆</td><td>023-62563421</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--text-light);">各个部门的具体位置可以找导员，或是找学长咨询。</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Chapter 3 -->
+  <div id="ch3" class="chapter-block">
+    <div class="chapter-title"><span class="num">3</span> 第三章 【学习】重理工学习干货</div>
+
+    <!-- 3.1 -->
+    <div id="s3-1" class="section-block">
+      <div class="section-title">3.1 成绩与绩点</div>
+      <div class="sub-section-title">课程成绩</div>
+      <ul>
+        <li>课程考核分为考试和考查两种</li>
+        <li>考核成绩记入成绩册，归入学籍档案</li>
+        <li>考核不合格的课程可按规定重修或补考</li>
+        <li>通过补考、重修获得的成绩，学校予以标注</li>
+      </ul>
+      <div class="sub-section-title">绩点制度</div>
+      <p>学校实行学分制管理，学生修读的课程成绩折算为绩点（GPA）。综合考核包括学业成绩、综合素质测评等维度。</p>
+      <div class="alert alert-red">
+        <div class="alert-title">⚠️ 重要提醒</div>
+        <p>严重违反考核纪律或作弊的，该课程成绩记为无效，并视情节给予纪律处分。<strong>学术诚信是大学生活的底线！</strong></p>
+      </div>
+      <div class="sub-section-title">综合测评</div>
+      <p>学校实行《本科学生综合测评量化考评办法》，综合测评成绩是评奖评优的重要依据，包括学业成绩、品德表现、社会实践、科技创新等方面。</p>
+    </div>
+
+    <!-- 3.2 -->
+    <div id="s3-2" class="section-block">
+      <div class="section-title">3.2 英语四六级</div>
+      <div class="sub-section-title">报名条件</div>
+      <ul>
+        <li>全日制普通本科院校在校生</li>
+        <li>修完大学英语四级课程后方可报考CET-4</li>
+        <li>通过CET-4后方可报考CET-6</li>
+      </ul>
+      <div class="sub-section-title">报名安排</div>
+      <ul>
+        <li><strong>报名时间：</strong>每年3月和9月左右（以学校教务处通知为准）</li>
+        <li><strong>报名方式：</strong>登录全国大学英语四六级考试报名网站（cet-bm.neea.edu.cn）网上报名</li>
+        <li><strong>考试时间：</strong>每年6月和12月各一次</li>
+      </ul>
+      <div class="sub-section-title">报名流程</div>
+      <ol>
+        <li>注册/登录CET报名网站</li>
+        <li>填写个人信息、选择考点（重庆理工大学）</li>
+        <li>上传照片（按要求格式）</li>
+        <li>网上缴费</li>
+        <li>打印准考证</li>
+      </ol>
+      <div class="tip"><strong>💡 Tip：</strong>四六级证书对保研、就业都非常重要，建议大一就开始准备，争取尽早通过！</div>
+    </div>
+
+    <!-- 3.3 -->
+    <div id="s3-3" class="section-block">
+      <div class="section-title">3.3 转专业</div>
+      <div class="sub-section-title">转专业条件</div>
+      <ul>
+        <li>学生在学习期间对其他专业有兴趣和专长的，可以申请转专业</li>
+        <li>以特殊招生形式录取的学生（如中外合作办学等），国家有相关规定或录取前与学校有明确约定的，不得转专业</li>
+        <li>休学创业或退役后复学的学生，因自身情况需要转专业的，学校优先考虑</li>
+      </ul>
+      <div class="sub-section-title">申请程序</div>
+      <ol>
+        <li>学生本人提出申请</li>
+        <li>所在学院审核同意</li>
+        <li>拟转入学院考核同意</li>
+        <li>学校审批公示</li>
+      </ol>
+      <p>转专业一般在<strong>第一学年结束后</strong>申请，具体时间和名额以学校教务处通知为准。学校建立公平、公正的标准和程序，健全公示制度。</p>
+      <div class="sub-section-title">辅修专业</div>
+      <p>学校还实行辅修专业管理制度，学生在校期间可申请辅修校内其他专业，修满规定学分可获得辅修专业证书或辅修学士学位。</p>
+    </div>
+
+    <!-- 3.4 -->
+    <div id="s3-4" class="section-block">
+      <div class="section-title">3.4 奖学金</div>
+      <p>学校设有多项奖学金，覆盖面广：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>奖学金类型</th><th>金额</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>新生特别奖学金</td><td>5000元/人</td><td>优秀新生</td></tr>
+            <tr><td>国家奖学金</td><td>8000元/人·年</td><td>品学兼优</td></tr>
+            <tr><td>国家励志奖学金</td><td>5000元/人·年</td><td>家庭经济困难且品学兼优</td></tr>
+            <tr><td>综合奖学金</td><td>多个等级</td><td>享受面约30%</td></tr>
+            <tr><td>国际交流奖学金</td><td>另行规定</td><td>鼓励国际交流</td></tr>
+            <tr><td>"丸美"十佳大学生</td><td>另行规定</td><td>学校最高荣誉之一</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-section-title">评奖基本条件</div>
+      <ul>
+        <li>遵守国家法律法规和校纪校规</li>
+        <li>诚实守信，道德品质优良</li>
+        <li>学习成绩排名达到规定要求</li>
+        <li>积极参加社会实践和志愿服务</li>
+      </ul>
+
+      <div class="sub-section-title">助学金与资助</div>
+      <p>学校建立了完善的资助体系：</p>
+      <ul>
+        <li><strong>国家助学金</strong> — 资助家庭经济困难学生</li>
+        <li><strong>困难补助</strong> — 临时困难补助</li>
+        <li><strong>勤工助学</strong> — 校内勤工助学岗位</li>
+        <li><strong>助学贷款</strong> — 生源地/校园地助学贷款</li>
+        <li><strong>学费减免</strong> — 服兵役学生等可申请</li>
+        <li><strong>基层就业奖励</strong> — 到基层就业可获2000-5000元奖励</li>
+      </ul>
+      <div class="quote-block">
+        学校承诺：<strong>保证学生不因家庭经济困难而放弃学业！</strong>
+      </div>
+    </div>
+
+    <!-- 3.5 -->
+    <div id="s3-5" class="section-block">
+      <div class="section-title">3.5 违纪处分须知</div>
+      <div class="alert alert-red">
+        <div class="alert-title">⚠️ 以下是学校明令禁止的行为，千万不要触碰红线！</div>
+      </div>
+
+      <div class="sub-section-title">处分种类</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>处分</th><th>处分期</th></tr></thead>
+          <tbody>
+            <tr><td>警告</td><td>6个月</td></tr>
+            <tr><td>严重警告</td><td>6个月</td></tr>
+            <tr><td>记过</td><td>12个月</td></tr>
+            <tr><td>留校察看</td><td>12个月</td></tr>
+            <tr><td>开除学籍</td><td style="color:var(--red-border);font-weight:700;">永久</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-section-title">常见违纪行为及后果</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>行为</th><th>后果</th></tr></thead>
+          <tbody>
+            <tr><td>考试作弊</td><td>留校察看处分；组织作弊、代考等 → 开除学籍</td></tr>
+            <tr><td>使用违规电器</td><td>通报批评；引发事故 → 留校察看及以上</td></tr>
+            <tr><td>打架斗殴</td><td>警告至开除学籍（视情节）</td></tr>
+            <tr><td>酗酒</td><td>警告至严重警告</td></tr>
+            <tr><td>旷课</td><td>21学时以上开始处分，51学时以上留校察看</td></tr>
+            <tr><td>擅自离校</td><td>4个工作日以上开始处分</td></tr>
+            <tr><td>盗窃诈骗</td><td>警告至开除学籍</td></tr>
+            <tr><td>赌博</td><td>严重警告至开除学籍</td></tr>
+            <tr><td>学术不端</td><td>记过至开除学籍</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quote-block">
+        处分期内再次违纪，将从重处分。处分材料归入学校文书档案和本人档案。解除处分后，学生获得表彰、奖励及其他权益不再受原处分影响。
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Conclusion -->
+  <div id="conclusion">
+    <div class="footer">
+      <h3>✨ 结语</h3>
+      <p>本篇中没有写到的内容请咨询学长，学长会及时补充上去。反馈给学长的同学可领取<strong>5元红包或学校小吃街优惠券</strong>（学长独家，学长自己努力谈判争取的！）</p>
+      <p style="font-size:18px;margin-top:12px;"><strong>期待2025重理工人的到来！！！</strong></p>
+      <p style="color:var(--green-border);font-weight:700;">📌 本手册持续更新，欢迎转发分享给更多新生同学！</p>
+      <p style="font-size:13px;margin-top:12px;">制作：<strong>重理老油条</strong> | 来源：学长的🧠 重庆理工大学官网、学生手册</p>
+      <p class="note">免责声明：本手册内容基于公开信息整理，部分信息可能因学校政策调整而变化，请以学校官方最新通知为准。如有疑问，请咨询辅导员或相关部门。</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- Back to top button -->
+<button class="top-jump" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+
+<script>
+  // Sidebar toggle
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.querySelector('.sidebar-overlay').classList.toggle('open');
+  }
+
+  // Close sidebar on link click (mobile)
+  document.querySelectorAll('.sidebar-nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('open');
+      document.querySelector('.sidebar-overlay').classList.remove('open');
+    });
+  });
+
+  // Back to top visibility
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => {
+    topBtn.classList.toggle('visible', window.scrollY > 600);
+  });
+
+  // Smooth scroll for sidebar links
+  document.querySelectorAll('.sidebar-nav a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Highlight current section in sidebar
+  const sections = document.querySelectorAll('.section-block, .chapter-block[id], #process, #hero, #ch1, #ch2, #ch3, #conclusion');
+  const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 100;
+      if (window.scrollY >= top) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.background = '';
+      link.style.color = '';
+      if (link.getAttribute('href') === '#' + current) {
+        link.style.background = 'rgba(255,255,255,0.12)';
+        link.style.color = '#fff';
+      }
+    });
+  });
+</script>
+</body>
+</html>
